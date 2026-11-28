@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Guia de links com lojas e serviços de saúde, bem-estar, vestuário, utensílios domésticos, entretenimento, relacionamentos e turismo para mulheres de todas as idades.">
+<title>BELLA VITA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B3235F'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+html { color-scheme: light; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400..700&display=swap">
+<style>
+/* Layout: wordmark and search on top, sticky category chips, then one section per category with a grid of link cards. */
+:root {
+  --bg: #FBF6F7;
+  --surface: #FFFFFF;
+  --ink: #2B1822;
+  --muted: #6E5A64;
+  --line: #EBDDE2;
+  --accent: #B3235F;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F8E3EC;
+  --cl: 0.5;
+  --cc: 0.13;
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A1016;
+    --surface: #24161E;
+    --ink: #F6E9EE;
+    --muted: #BBA3AE;
+    --line: #3A2631;
+    --accent: #F0679B;
+    --accent-ink: #2B0A18;
+    --accent-soft: #3A1B2A;
+    --cl: 0.78;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1A1016;
+  --surface: #24161E;
+  --ink: #F6E9EE;
+  --muted: #BBA3AE;
+  --line: #3A2631;
+  --accent: #F0679B;
+  --accent-ink: #2B0A18;
+  --accent-soft: #3A1B2A;
+  --cl: 0.78;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 10;
+}
+.wrap {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Hero */
+.hero { padding-block: 2.5rem 1.75rem; }
+.eyebrow {
+  margin: 0 0 .75rem;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 11vw, 5.5rem);
+  line-height: .95;
+  letter-spacing: .02em;
+  text-wrap: balance;
+}
+h1 span { color: var(--accent); }
+.lead {
+  max-width: 46ch;
+  margin: 1rem 0 1.5rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.search { display: block; max-width: 520px; }
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.search input {
+  width: 100%;
+  padding: .8rem 1.2rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.search input::placeholder { color: var(--muted); }
+.search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Sticky category bar */
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--bg);
+  border-block: 1px solid var(--line);
+}
+.chips {
+  display: flex;
+  gap: .5rem;
+  padding-block: .7rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .9rem;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.chip[aria-pressed="true"] .dot { background: var(--accent-ink); }
+
+.dot {
+  flex: none;
+  display: inline-block;
+  width: .65rem;
+  height: .65rem;
+  border-radius: 50%;
+  background: oklch(var(--cl) var(--cc) var(--h, 0));
+}
+
+/* Category sections */
+.cat { padding-top: 2.25rem; }
+.cat-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .7rem;
+  margin-bottom: 1rem;
+}
+.cat-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.cat-head p {
+  flex-basis: 100%;
+  max-width: 60ch;
+  margin: 0;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+}
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  min-width: 0;
+  padding: 1rem;
+  color: inherit;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.link:hover { border-color: var(--accent); }
+.link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .link { transition: border-color .15s ease, transform .15s ease; }
+  .link:hover { transform: translateY(-2px); }
+}
+.name { font-weight: 650; font-size: 1.05rem; }
+.desc { font-size: .92rem; color: var(--muted); }
+.host {
+  margin-top: auto;
+  padding-top: .35rem;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.host::after { content: " \2197"; }
+.note {
+  max-width: 62ch;
+  margin: .9rem 0 0;
+  padding: .7rem .9rem;
+  font-size: .9rem;
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-radius: 8px;
+}
+
+.empty { padding-block: 3rem; text-align: center; color: var(--muted); }
+.empty p { margin: 0 0 1rem; }
+.empty button {
+  padding: .5rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.empty button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.foot { margin-top: 3rem; padding-block: 1.5rem 3rem; border-top: 1px solid var(--line); }
+.foot p { max-width: 70ch; margin: 0; font-size: .85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow" id="stats">Guia de links para o seu dia a dia</p>
+    <h1>BELLA <span>VITA</span></h1>
+    <p class="lead">Lojas, serviços e ideias para mulheres de todas as idades, reunidos em um só lugar.</p>
+    <label class="search">
+      <span class="sr">Buscar no guia</span>
+      <input id="q" type="search" placeholder="Buscar por loja, serviço ou assunto" autocomplete="off">
+    </label>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Categorias">
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="list"></div>
+  <div class="empty" id="empty" hidden>
+    <p>Nenhum site encontrado. Tente outra palavra ou escolha outra categoria.</p>
+    <button type="button" id="reset">Limpar busca</button>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Os links levam a sites de terceiros. O BELLA VITA não vende produtos nem controla preços, prazos ou serviços oferecidos por eles.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var DATA = [
+    {
+      id: 'saude', name: 'Saúde', h: 175,
+      intro: 'Farmácias, consultas e informação confiável para cuidar de você.',
+      note: 'Estes sites informam e vendem, mas não substituem a orientação de uma profissional de saúde.',
+      links: [
+        ['Drogasil', 'Farmácia online com medicamentos, higiene e dermocosméticos.', 'https://www.drogasil.com.br'],
+        ['Droga Raia', 'Farmácia com entrega e programa de descontos.', 'https://www.drogaraia.com.br'],
+        ['Pague Menos', 'Rede de farmácias com compra online e retirada na loja.', 'https://www.paguemenos.com.br'],
+        ['Doctoralia', 'Busque profissionais de saúde e agende consultas.', 'https://www.doctoralia.com.br'],
+        ['Minha Vida', 'Artigos sobre saúde, nutrição e bem-estar escritos por especialistas.', 'https://www.minhavida.com.br'],
+        ['Ministério da Saúde', 'Vacinação, campanhas e orientações oficiais.', 'https://www.gov.br/saude']
+      ]
+    },
+    {
+      id: 'bem-estar', name: 'Bem-estar', h: 145,
+      intro: 'Beleza, movimento e momentos de pausa.',
+      note: '',
+      links: [
+        ['Natura', 'Cuidados com a pele, perfumaria e maquiagem.', 'https://www.natura.com.br'],
+        ['O Boticário', 'Perfumes, maquiagem e cuidados com o corpo.', 'https://www.boticario.com.br'],
+        ['Sephora Brasil', 'Maquiagem, skincare e perfumes de várias marcas.', 'https://www.sephora.com.br'],
+        ['Smart Fit', 'Rede de academias com planos mensais.', 'https://www.smartfit.com.br'],
+        ['Bio Ritmo', 'Academias com musculação e aulas coletivas.', 'https://www.bioritmo.com.br'],
+        ['Insight Timer', 'Aplicativo gratuito de meditação e sono.', 'https://insighttimer.com']
+      ]
+    },
+    {
+      id: 'vestuario', name: 'Vestuário', h: 350,
+      intro: 'Roupas, calçados e acessórios para todas as idades e estilos.',
+      note: '',
+      links: [
+        ['Lojas Renner', 'Moda feminina, calçados e acessórios.', 'https://www.lojasrenner.com.br'],
+        ['C&A', 'Roupas e calçados para toda a família.', 'https://www.cea.com.br'],
+        ['Riachuelo', 'Moda feminina, lingerie e beleza.', 'https://www.riachuelo.com.br'],
+        ['Hering', 'Básicos de malha e moda casual.', 'https://www.hering.com.br'],
+        ['Dafiti', 'Várias marcas de roupas, calçados e acessórios.', 'https://www.dafiti.com.br'],
+        ['Shein', 'Moda online com muitas opções de preço.', 'https://br.shein.com']
+      ]
+    },
+    {
+      id: 'utensilios', name: 'Utensílios domésticos', h: 60,
+      intro: 'Panelas, decoração e tudo para organizar a casa.',
+      note: '',
+      links: [
+        ['Tramontina', 'Panelas, facas e utensílios de cozinha.', 'https://loja.tramontina.com'],
+        ['Tok&Stok', 'Móveis e decoração para a casa.', 'https://www.tokstok.com.br'],
+        ['Camicado', 'Cama, mesa, banho e utilidades domésticas.', 'https://www.camicado.com.br'],
+        ['Leroy Merlin', 'Reforma, decoração e itens para casa e jardim.', 'https://www.leroymerlin.com.br'],
+        ['Magazine Luiza', 'Eletrodomésticos, eletrônicos e utilidades.', 'https://www.magazineluiza.com.br'],
+        ['Mercado Livre', 'Marketplace com milhares de vendedores.', 'https://www.mercadolivre.com.br']
+      ]
+    },
+    {
+      id: 'entretenimento', name: 'Entretenimento', h: 285,
+      intro: 'Filmes, música, livros e programas para o fim de semana.',
+      note: '',
+      links: [
+        ['Netflix', 'Séries, filmes e documentários.', 'https://www.netflix.com/br'],
+        ['Globoplay', 'Novelas, séries e programas da TV Globo.', 'https://globoplay.globo.com'],
+        ['Spotify', 'Música e podcasts.', 'https://www.spotify.com/br'],
+        ['Sympla', 'Ingressos para shows, cursos e eventos.', 'https://www.sympla.com.br'],
+        ['Ingresso.com', 'Ingressos de cinema, teatro e shows.', 'https://www.ingresso.com'],
+        ['Skoob', 'Rede social de leitores para organizar suas leituras.', 'https://www.skoob.com.br']
+      ]
+    },
+    {
+      id: 'relacionamentos', name: 'Relacionamentos', h: 20,
+      intro: 'Aplicativos e sites para conhecer pessoas. Leia as regras de cada um antes de criar o perfil.',
+      note: 'Antes de encontrar alguém pessoalmente, avise uma pessoa de confiança e escolha um lugar público.',
+      links: [
+        ['Tinder', 'Aplicativo de encontros com perfis por proximidade.', 'https://tinder.com'],
+        ['Bumble', 'Aplicativo em que as mulheres dão o primeiro passo.', 'https://bumble.com'],
+        ['Badoo', 'Aplicativo para conhecer pessoas e conversar.', 'https://badoo.com'],
+        ['Happn', 'Mostra pessoas que você cruzou pelo caminho.', 'https://www.happn.com'],
+        ['Par Perfeito', 'Site brasileiro de relacionamentos.', 'https://www.parperfeito.com.br']
+      ]
+    },
+    {
+      id: 'turismo', name: 'Turismo e viagens', h: 235,
+      intro: 'Passagens, hospedagem e pacotes para sair da rotina.',
+      note: '',
+      links: [
+        ['Decolar', 'Passagens, hotéis e pacotes.', 'https://www.decolar.com'],
+        ['Booking.com', 'Reservas de hospedagem no mundo todo.', 'https://www.booking.com'],
+        ['Airbnb', 'Casas e quartos para temporada.', 'https://www.airbnb.com.br'],
+        ['CVC', 'Pacotes de viagem e cruzeiros.', 'https://www.cvc.com.br'],
+        ['LATAM', 'Passagens aéreas nacionais e internacionais.', 'https://www.latamairlines.com/br/pt'],
+        ['Azul', 'Passagens e programa de fidelidade.', 'https://www.voeazul.com.br'],
+        ['Gol', 'Passagens aéreas e pacotes.', 'https://www.voegol.com.br'],
+        ['Hurb', 'Hotéis e pacotes com descontos.', 'https://www.hurb.com']
+      ]
+    }
+  ];
+
+  var state = { cat: 'todas', q: '' };
+  var list = document.getElementById('list');
+  var chips = document.getElementById('chips');
+  var empty = document.getElementById('empty');
+  var input = document.getElementById('q');
+  var stats = document.getElementById('stats');
+
+  function norm(s) {
+    return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  }
+  function host(u) {
+    try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; }
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  var total = DATA.reduce(function (a, c) { return a + c.links.length; }, 0);
+  stats.textContent = DATA.length + ' categorias · ' + total + ' sites';
+
+  [{ id: 'todas', name: 'Todas', h: null }].concat(DATA).forEach(function (c) {
+    var b = el('button', 'chip');
+    b.type = 'button';
+    b.setAttribute('data-id', c.id);
+    if (c.h !== null) {
+      b.style.setProperty('--h', c.h);
+      b.appendChild(el('span', 'dot'));
+    }
+    b.appendChild(document.createTextNode(c.name));
+    b.addEventListener('click', function () { state.cat = c.id; render(); });
+    chips.appendChild(b);
+  });
+
+  function render() {
+    Array.prototype.forEach.call(chips.children, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-id') === state.cat ? 'true' : 'false');
+    });
+    list.textContent = '';
+    var q = norm(state.q.trim());
+    var shown = 0;
+    DATA.forEach(function (c) {
+      if (state.cat !== 'todas' && state.cat !== c.id) return;
+      var links = c.links.filter(function (l) {
+        return !q || norm(l[0] + ' ' + l[1] + ' ' + c.name).indexOf(q) !== -1;
+      });
+      if (!links.length) return;
+      shown += links.length;
+
+      var sec = el('section', 'cat');
+      sec.style.setProperty('--h', c.h);
+      var head = el('div', 'cat-head');
+      head.appendChild(el('span', 'dot'));
+      head.appendChild(el('h2', null, c.name));
+      head.appendChild(el('p', null, c.intro));
+      sec.appendChild(head);
+
+      var grid = el('div', 'grid');
+      links.forEach(function (l) {
+        var a = el('a', 'link');
+        a.href = l[2];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.appendChild(el('span', 'name', l[0]));
+        a.appendChild(el('span', 'desc', l[1]));
+        a.appendChild(el('span', 'host', host(l[2])));
+        grid.appendChild(a);
+      });
+      sec.appendChild(grid);
+      if (c.note) sec.appendChild(el('p', 'note', c.note));
+      list.appendChild(sec);
+    });
+    empty.hidden = shown !== 0;
+  }
+
+  input.addEventListener('input', function () { state.q = input.value; render(); });
+  document.getElementById('reset').addEventListener('click', function () {
+    state.q = '';
+    state.cat = 'todas';
+    input.value = '';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
